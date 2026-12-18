@@ -258,3 +258,172 @@ input,textarea,select{accent-color:#a855f7}
 @media (prefers-reduced-motion: reduce) {
   .bvSite *, .bvSite *::before, .bvSite *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+
+/* Shared product UI refinement for authenticated pages. */
+.dashboardPage {
+  background: #101216 !important;
+  color: #f0f1f4;
+}
+.dashboardPage .nav {
+  background: #101216;
+  border-bottom: 1px solid #2a2f39;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.dashboardPage .brand span { color: #a99bff; }
+.dashboardPage .dashboardShell {
+  width: min(1160px, calc(100% - 64px));
+  max-width: none;
+  padding: 58px 0 84px;
+}
+.dashboardPage .dashboardHeader h1 {
+  color: #f1f2f5;
+  font-size: clamp(34px, 4.5vw, 54px);
+  letter-spacing: -.055em;
+}
+.dashboardPage .dashboardHeader p,
+.dashboardPage .dashboardHelp p { color: #9ba2ad; }
+.dashboardPage .card,
+.dashboardPage .dashboardStat,
+.dashboardPage .dashboardCard,
+.dashboardPage .botInfoCard,
+.dashboardPage .profileMetric,
+.dashboardPage .profileControls,
+.dashboardPage .botConsoleCard {
+  border: 1px solid #2d333e;
+  border-radius: 9px;
+  background: #171a20;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.dashboardPage .dashboardStat strong {
+  background: none;
+  color: #f0eff8;
+  -webkit-text-fill-color: currentColor;
+}
+.dashboardPage .dashboardLabel { color: #aaa0f4; }
+.dashboardPage .primary,
+.dashboardPage .bvButtonPrimary {
+  border: 1px solid #8f7df0;
+  border-radius: 7px;
+  background: #8f7df0;
+  color: #11121a;
+  box-shadow: none;
+}
+.dashboardPage .primary:hover { background: #a091ff; }
+.dashboardPage .secondary,
+.dashboardPage .smallButton {
+  border: 1px solid #3a404c;
+  border-radius: 7px;
+  background: transparent;
+  color: #d9dbe2;
+  box-shadow: none;
+}
+.dashboardPage .secondary:hover,
+.dashboardPage .smallButton:hover { border-color: #7166ae; background: #20212b; }
+.dashboardPage .dashboardNotice {
+  border-radius: 8px;
+  box-shadow: none;
+}
+.dashboardPage .emptyState {
+  border: 1px dashed #424957;
+  border-radius: 8px;
+  background: #191d24;
+}
+.dashboardPage .emptyState:hover { border-color: #766ac1; }
+.dashboardPage .emptyIcon {
+  border-radius: 8px;
+  background: #29243e;
+  color: #c2b9ff;
+}
+.dashboardPage .healthList,
+.dashboardPage .botRow,
+.dashboardPage .commandRow,
+.dashboardPage .emptyActivity,
+.dashboardPage .botConsole {
+  border-color: #303641;
+  border-radius: 7px;
+  background: #1b1f26;
+}
+.dashboardPage .healthList > div,
+.dashboardPage .botRow { border-bottom-color: #303641; }
+.dashboardPage .statusBadge,
+.dashboardPage .dashboardUser { border-radius: 6px; }
+.dashboardPage .commandPanel input,
+.dashboardPage .commandPanel select,
+.dashboardPage .commandPanel textarea,
+.dashboardPage .authForm input,
+.dashboardPage .codeEditorTextarea {
+  border-color: #3a404c;
+  border-radius: 7px;
+  background: #101319;
+}
+.dashboardPage .commandPanel input:focus,
+.dashboardPage .commandPanel select:focus,
+.dashboardPage .commandPanel textarea:focus,
+.dashboardPage .authForm input:focus,
+.dashboardPage .codeEditorTextarea:focus {
+  border-color: #8f7df0;
+  box-shadow: 0 0 0 3px rgba(143,125,240,.12);
+}
+.dashboardPage .commandRow:hover,
+.dashboardPage .commandRow.selected {
+  border-color: #7166ae;
+  background: #22212f;
+}
+.dashboardPage .commandIcon {
+  border-radius: 7px;
+  background: #29243e;
+  color: #c2b9ff;
+}
+.dashboardPage .profileMeta,
+.dashboardPage .profileControls p { color: #9ba2ad; }
+.dashboardPage .profileMetric > span,
+.dashboardPage .profileMetric small { color: #929aa6; }
+.dashboardPage .profileMetric strong { color: #f0eff8; }
+.dashboardPage .botConsole {
+  background: #101319;
+}
+.dashboardPage .modalBackdrop { background: rgba(4,5,8,.78); backdrop-filter: blur(8px); }
+.dashboardPage .newBotModal {
+  border: 1px solid #39404c;
+  border-radius: 10px;
+  background: #171a20;
+  box-shadow: 0 25px 80px rgba(0,0,0,.42);
+}
+.dashboardPage .modalField input,
+.dashboardPage .tokenInputWrap input {
+  border-color: #3a404c;
+  border-radius: 7px;
+  background: #101319;
+}
+.dashboardPage :focus-visible { outline-color: #b4a9ff; }
+.authPage {
+  background: #101216 !important;
+}
+.authCard {
+  border: 1px solid #303641;
+  border-radius: 10px;
+  background: #171a20;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.authCard .brand span { color: #a99bff; }
+.authCard h1 { color: #f1f2f5; }
+.authCard > p { color: #9ba2ad; }
+.authForm input {
+  border-color: #3a404c;
+  border-radius: 7px;
+  background: #101319;
+}
+.authForm input:focus { border-color: #8f7df0; box-shadow: 0 0 0 3px rgba(143,125,240,.12); }
+.authForm .primary {
+  border-radius: 7px;
+  background: #8f7df0;
+  color: #11121a;
+}
+.authSwitch a { color: #b4a9ff; }
+@media (max-width: 700px) {
+  .dashboardPage .dashboardShell { width: calc(100% - 36px); padding-top: 42px; }
+}
