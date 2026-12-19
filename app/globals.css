@@ -427,3 +427,62 @@ input,textarea,select{accent-color:#a855f7}
 @media (max-width: 700px) {
   .dashboardPage .dashboardShell { width: calc(100% - 36px); padding-top: 42px; }
 }
+
+
+/* Infrastructure section: factual starter-node details, not live telemetry. */
+.bvInfraCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr);
+  gap: 42px;
+  padding: 34px;
+  border: 1px solid #353a45;
+  border-radius: 10px;
+  background: #171a20;
+}
+.bvInfraIntro h2 {
+  max-width: 440px;
+  margin: 14px 0 12px;
+  color: #f1f2f5;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -.05em;
+}
+.bvInfraIntro p {
+  max-width: 490px;
+  margin: 0;
+  color: #9ba2ad;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.bvInfraStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 8px 10px;
+  border: 1px solid rgba(199,169,93,.24);
+  border-radius: 5px;
+  background: rgba(199,169,93,.07);
+  color: #d4bd83;
+  font-size: 10px;
+  font-weight: 700;
+}
+.bvInfraStatus i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c7a95d;
+}
+.bvSpecs { border-top: 1px solid #303640; }
+.bvSpec {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 2px;
+  border-bottom: 1px solid #303640;
+}
+.bvSpec span { color: #929aa6; font-size: 12px; }
+.bvSpec strong { color: #e9eaf0; font-size: 12px; font-weight: 650; text-align: right; }
+@media (max-width: 700px) {
+  .bvInfraCard { grid-template-columns: 1fr; gap: 25px; padding: 23px; }
+}
