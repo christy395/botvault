@@ -65,23 +65,41 @@ The repository now includes `backend.py`, a hardened Flask/WebSocket runner that
 
 It includes API-key authentication, safe dashboard routing, duplicate-start protection, Gateway resume/reconnect handling, real heartbeat latency, SSE events, command matching, mention protection, JSON persistence, and automatic restart of persisted bots.
 
-### Run the runner
+### Install on an Ubuntu VPS
 
-Use one Gunicorn worker because the current runner keeps bot processes and state in memory:
+From the checked-out BotVault repository, run:
 
 ```bash
-cd vps-runner
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-
-export VPS_API_KEY="replace-with-a-long-random-secret"
-export BOT_DATA_FILE="/var/lib/botvault/bots.json"
-
-gunicorn --bind 0.0.0.0:8080 --workers 1 backend:app
+git pull
+sudo bash vps-runner/install.sh
 ```
 
-Put the runner behind HTTPS and a firewall. Never commit `VPS_API_KEY` or `BOT_DATA_FILE`.
+The installer creates a dedicated `botvault` Linux user, a Python virtual environment, a systemd service, a private API key, and a data directory at `/var/lib/botvault`. It preserves an existing runner configuration and bot data. The service binds to `127.0.0.1:8080` only; it does not open a public port.
+
+Check it with:
+
+```bash
+sudo systemctl status botvault-runner
+curl http://127.0.0.1:8080/api/health
+sudo journalctl -u botvault-runner -f
+```
+
+### Connect it securely to the website
+
+1. In Cloudflare Zero Trust, create a Tunnel from this VPS and add a public hostname such as `runner.your-domain.example` that forwards to `http://localhost:8080`. Keep port 8080 closed to direct public traffic.
+2. Set the website's **server-side** environment variable `VPS_API_URL` to the HTTPS hostname, for example `https://runner.your-domain.example`.
+3. On the VPS, display the generated key locally with `sudo awk -F= '/^VPS_API_KEY=/{print $2}' /etc/botvault/runner.env`. Add that value to the website's server-side secret named `VPS_API_KEY`. Never use a `NEXT_PUBLIC_` variable, commit the key, or send it in chat.
+4. Redeploy/restart the web application so it loads the new environment variables.
+
+The runner key is separate from the Enzonic Reseller API. This setup uses your own VPS runner and does not require a reseller API key.
+
+### Security and current capabilities
+
+The installer runs one Gunicorn worker because bot state is held in memory, stores runner configuration under `/etc/botvault`, stores bot state under `/var/lib/botvault`, and does not expose the runner port directly. Put HTTPS access through Cloudflare Tunnel.
+
+**Important:** the current runner stores Discord bot tokens in a local JSON file with owner-only file permissions; the values are not encrypted at rest. Back up that file securely and do not grant other VPS users access. A production multi-customer service should move tokens into encrypted secret storage.
+
+The current runner connects Discord bot accounts and supports its existing configured-command features. It does **not** yet execute arbitrary customer-uploaded Node.js or Python projects in isolated containers. Do not advertise uploaded-code hosting as available until that separate sandboxed runtime is implemented and tested.
 
 **Important:** this simple runner persists Discord tokens in the local JSON state file so bots can reconnect after a runner restart. The file is Git-ignored, but it is plaintext and must be protected with normal server filesystem permissions. For a higher-security production deployment, replace the JSON token store with encrypted secret storage.
 
