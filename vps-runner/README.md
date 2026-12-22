@@ -101,10 +101,6 @@ The installer runs one Gunicorn worker because bot state is held in memory, stor
 
 The current runner connects Discord bot accounts and supports its existing configured-command features. It does **not** yet execute arbitrary customer-uploaded Node.js or Python projects in isolated containers. Do not advertise uploaded-code hosting as available until that separate sandboxed runtime is implemented and tested.
 
-**Important:** this simple runner persists Discord tokens in the local JSON state file so bots can reconnect after a runner restart. The file is Git-ignored, but it is plaintext and must be protected with normal server filesystem permissions. For a higher-security production deployment, replace the JSON token store with encrypted secret storage.
-
-The existing BotVault Next.js dashboard remains the control plane; this runner is the compute-side service.
-
 
 ## Console events
 
